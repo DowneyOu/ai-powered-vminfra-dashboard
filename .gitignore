@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude
+.claude/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.myenv
+
+# Certificates
+*.csr
+*.key
+*.pem
+
+# Temporary files
+*.tmp
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+
+# Docker volumes (external data)
+# We track configuration, not runtime data
+
+# Prometheus/Alertmanager data
+prometheus-data/
+alertmanager-data/
+
+# OS
+Thumbs.db
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# 由容器啟動時自動產生，不需進 git
+prometheus.yml
+
+# TLS private key
+ssl/

@@ -1,0 +1,130 @@
+# ============================================================
+# prometheus.yml.template
+# ============================================================
+# 此檔案是 Grafana Cloud remote_write 的設定 template。
+# prometheus.yml 本身不支援環境變數替換，
+# 因此需要在 host 上透過 envsubst 產生最終的 prometheus.yml。
+#
+# ▶ 一般重啟（無設定變更）：
+#     docker-compose up -d        ← 直接重啟即可，prometheus.yml 已存在
+#
+# ▶ 更新 Grafana Cloud token 後：
+#     1. 編輯 .env，更新 GRAFANA_CLOUD_PASSWORD
+#     2. 重新產生 prometheus.yml：
+#          set -a && source /prometheus/dcs_vrops/.env && set +a
+#          envsubst < /prometheus/dcs_vrops/prometheus.yml.template #                   > /prometheus/dcs_vrops/prometheus.yml
+#     3. Reload Prometheus（不需重啟整個 stack）：
+#          docker-compose kill -s SIGHUP prometheus-server
+# ============================================================
+# my global config
+global:
+  scrape_interval:     5m # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 5m # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+  scrape_timeout:      5m # How long until a scrape request times out.
+# Alertmanager configuration
+#alerting:
+  #alertmanagers:
+  #- static_configs:
+    #- targets:
+      #- alertmanager:9093
+# alert
+alerting:
+  alertmanagers:
+  - scheme: http
+    static_configs:
+    - targets:
+      - "alertmanager:9093"
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+  - "prometheus.rules.yml"
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+
+    static_configs:
+    - targets: ['localhost:9090']
+
+  - job_name: 'MUC1-vROPs'
+    static_configs:
+    - targets: ['localhost:8000']       #.. node_exporter
+
+  - job_name: 'SJC1-vROPs'
+    static_configs:
+    - targets: ['localhost:8001']       #.. node_exporter
+
+
+
+  - job_name: "servicecatalog"
+    static_configs:
+    - targets: ["localhost:8090"]
+
+  - job_name: 'SJC1-vSAN-SSD'
+    static_configs:
+    - targets: ['localhost:8079']       #.. vsan-ssd-status exporter
+
+  - job_name: 'SJDC-vSAN'
+    static_configs:
+    - targets: ['localhost:8075']       #.. node_exporter
+
+
+
+  - job_name: 'MUC1-vSAN'
+    static_configs:
+    - targets: ['localhost:8078']       #.. node_exporter
+
+  - job_name: 'SJC1-Cluster'
+    static_configs:
+    - targets: ['localhost:8060']       #.. node_exporter
+
+  - job_name: 'MUC1-Cluster'
+    static_configs:
+    - targets: ['localhost:8062']       #.. node_exporter
+
+
+
+
+  - job_name: 'PDU-Watts-Collect-SJC1'
+    static_configs:
+    - targets: ['localhost:8011']       #.. node_exporter
+
+  - job_name: 'PDU-Watts-Collect-MUC1'
+    static_configs:
+    - targets: ['localhost:8012']       #.. node_exporter
+
+# ==========================================
+# Grafana Cloud Remote Write Configuration
+# Added: 2026-04-21
+# ==========================================
+remote_write:
+  - url: https://prometheus-prod-67-prod-us-west-0.grafana.net/api/prom/push
+    basic_auth:
+      username: ${GRAFANA_CLOUD_USERNAME}
+      password: ${GRAFANA_CLOUD_PASSWORD}
+
+    # Proxy 配置（企業環境必要）
+    proxy_url: http://proxy.example.com:8080
+
+    # Queue 配置（針對 Prometheus 2.19.1）
+    queue_config:
+      capacity: 10000
+      max_samples_per_send: 5000
+      batch_send_deadline: 5s
+      max_shards: 10
+      min_shards: 1
+      min_backoff: 30ms
+      max_backoff: 5s
+
+    # 只推送 ServiceCatalog metrics（節省成本）
+    write_relabel_configs:
+      - source_labels: [__name__]
+        regex: '(service_.*|summary_.*|mem_.*|cpu_.*|net_.*|sys_.*|hardware_.*|runtime_.*|disk_.*|vsan_.*|vSAN_.*|kpi_.*)'
+        action: keep

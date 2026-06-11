@@ -1,0 +1,2959 @@
+{
+  "id": 3944063201681408,
+  "panels": [
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 0
+      },
+      "id": 10,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": 0
+              }
+            ],
+            "mode": "absolute"
+          },
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        }
+      },
+      "title": "Cache SSDs",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "none",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "count(vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\", role=\"cache\", type!=\"HDD\"}) or vector(0)",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 4
+      },
+      "id": 11,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "blue",
+                "value": 0
+              }
+            ],
+            "mode": "absolute"
+          },
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        }
+      },
+      "title": "Capacity SSDs",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "none",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "count(vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\", role=\"capacity\", type!=\"HDD\"}) or vector(0)",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 8
+      },
+      "id": 12,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {
+                "color": "purple",
+                "value": 0
+              }
+            ],
+            "mode": "absolute"
+          },
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
+        }
+      },
+      "title": "Spare SSDs (inventory)",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "none",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vector(31)",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 12
+      },
+      "id": 13,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "unit": "percent",
+          "min": 0,
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 50
+              },
+              {
+                "color": "green",
+                "value": 70
+              }
+            ],
+            "mode": "absolute"
+          }
+        }
+      },
+      "title": "Avg Wear % — Cache",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "background",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg(vsan_ssd_wear_percent{host=~\"$host\"} * on(host,device) group_left(role) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\", role=\"cache\", type!=\"HDD\"})",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 16
+      },
+      "id": 14,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "unit": "percent",
+          "min": 0,
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 50
+              },
+              {
+                "color": "green",
+                "value": 70
+              }
+            ],
+            "mode": "absolute"
+          }
+        }
+      },
+      "title": "Avg Wear % — Capacity",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "background",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "avg(vsan_ssd_wear_percent{host=~\"$host\"} * on(host,device) group_left(role) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\", role=\"capacity\", type!=\"HDD\"})",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 4,
+        "h": 4,
+        "y": 0,
+        "x": 20
+      },
+      "id": 15,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "unit": "percent",
+          "min": 0,
+          "thresholds": {
+            "steps": [
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 30
+              },
+              {
+                "color": "green",
+                "value": 70
+              }
+            ],
+            "mode": "absolute"
+          }
+        }
+      },
+      "title": "Min Wear % (worst disk)",
+      "options": {
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "colorMode": "background",
+        "percentChangeColorMode": "standard",
+        "wideLayout": true,
+        "showPercentChange": false
+      },
+      "type": "stat",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "min(vsan_ssd_wear_percent{host=~\"$host\"} * on(host,device) group_left(type) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\", type!=\"HDD\"})",
+          "legendFormat": "__auto",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 24,
+        "h": 14,
+        "y": 4,
+        "x": 0
+      },
+      "id": 1,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "inspect": false,
+            "footer": {
+              "reducers": []
+            },
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true
+          },
+          "thresholds": {
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ],
+            "mode": "absolute"
+          }
+        },
+        "overrides": [
+          {
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "steps": [
+                    {
+                      "color": "transparent",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 50
+                    },
+                    {
+                      "color": "green",
+                      "value": 70
+                    }
+                  ],
+                  "mode": "absolute"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "gradient"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 145
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Wear %"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ],
+                  "mode": "absolute"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 118
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Congestion"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decgbytes"
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 146
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Capacity (GB)"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decgbytes"
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 126
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Used (GB)"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decgbytes"
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 162
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Reserved (GB)"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "HDD": {
+                        "color": "text",
+                        "index": 3
+                      },
+                      "RI": {
+                        "color": "yellow",
+                        "index": 1
+                      },
+                      "WI": {
+                        "color": "blue",
+                        "index": 2
+                      },
+                      "MU": {
+                        "color": "green",
+                        "index": 0
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "—"
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Wear %"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "mappings",
+                "value": []
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 258
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Host"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "naa.55cd2e415267fa2b": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.5002538e00b358a6": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.5002538e00b3588a": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.55cd2e41568e7458": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.55cd2e4155f1f062": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.5002538a76231e10": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538c0008ca5a": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.5002538e00b35792": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538e00b35811": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b3589d": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5002538c0009bc53": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.55cd2e41530f410a": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5002538a75b1f700": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.5002538c0009766c": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5002538a05a0bef0": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.55cd2e414f068f97": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.5000c500c1d769df": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.500a07512e8e65a1": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.55cd2e41524dce74": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5000c500c182faff": {
+                        "color": "#d2691e",
+                        "index": 2
+                      },
+                      "naa.55cd2e41568e3582": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.5002538c0009bb90": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.5002538c0009b8aa": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.55cd2e41568dcf8a": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5c8d6b70002c7ec6": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538e00b35892": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538fa3c14a9d": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.5002538e00b358b6": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.55cd2e4150f7187a": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.5002538e00b358c5": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.500a07512e8e98ad": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e41568e3576": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538e00b35770": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.58ce38e911581b3b": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.58ce38e9113a4c62": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.55cd2e41568e3579": {
+                        "color": "#6cb86c",
+                        "index": 11
+                      },
+                      "naa.5000c500c1d77237": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5002538c0009bb99": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.500a07512e8e98f0": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538c0008c9f0": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.5002538e00b3578f": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538fa3c14a9a": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.55cd2e41530f3a92": {
+                        "color": "#6cb86c",
+                        "index": 11
+                      },
+                      "naa.5000c500c182a15b": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.5000c500c1cf2203": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5002538c0009b9db": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.500a07512e8e9908": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b3579d": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538e00b358c3": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b35895": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5000c500c1d769b7": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5ace42e025265225": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.5002538e000a34ce": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538c00097992": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e41568e357f": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.58ce38e9113a4c4d": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.5002538e00b35890": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538e00b3577f": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538c0008ca34": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.5002538e00b358b9": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5002538e00b35897": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.500a07512e8e6510": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.58ce38e91150dd0f": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.5002538e00b358a8": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.55cd2e41530f3d09": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538a75b1fa40": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.5002538c0008ca6b": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.5002538c0009b977": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.55cd2e41568e356f": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538c0008ca92": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.55cd2e41524fef13": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538c0009bc8a": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.55cd2e41524dcebf": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.5002538e00b3589c": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538e00b3585b": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538e001e93a4": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.55cd2e41530f2b64": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538e00b3578e": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538e00b358bb": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5002538e00b358c0": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b35888": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5c8d6b70002c7fbe": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538e00b35854": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5c8d6b70002c7eb7": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.5002538e00b358aa": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e41524d902f": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.55cd2e41568e8dfc": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5002538c0009bc86": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.5002538e00b358a1": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538c0008ca99": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.55cd2e41568e8e1a": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.55cd2e41524dd1d8": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.500a07512e8ea0e1": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5c8d6b70002c7ed8": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.5c8d6b70002c7ec7": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.55cd2e414fde44b5": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.58ce38e91150dcd7": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5002538c0009b961": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5002538e00b35898": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.55cd2e41568dd593": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.58ce38e91150dd1f": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.5002538c00097931": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.55cd2e414ec5cb00": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.55cd2e414e3bf2b4": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538e00b358a4": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.55cd2e41530f40bc": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.5002538e00b3577d": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538c40a470af": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.55cd2e415204772b": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5c8d6b70002c7f10": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.55cd2e41524d7053": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.5002538c00097677": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.55cd2e41530f4684": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5000c500c1d7998b": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538e00b358c6": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e41530f2f06": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.5002538e00b358c9": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.5002538e00b35812": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5002538fa3c14a88": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.5002538c0009b94a": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e41530f3823": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.5c8d6b70002c7f79": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.55cd2e414e3c3651": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.5c8d6b70002c803c": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.55cd2e41568e8b3c": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5002538e00b3580c": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538c0008ca66": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.5002538c0009bc62": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.58ce38e91150dd32": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5002538a76231b80": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.500a07512e8ead3c": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.55cd2e41530f3a9e": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.55cd2e414ec5bc50": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.5002538e00b358b5": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5c8d6b70002c7f0a": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.55cd2e414f06684b": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.55cd2e414f0280ac": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.55cd2e414f067b56": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.58ce38e9113a4c6f": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538c0009765f": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.5002538c0007cae3": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.5002538a75b1fa30": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538e0976275f": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.55cd2e41568e354c": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5002538c0009b9cb": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.5002538e00b3578b": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.500a07512e8ea0c2": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5002538c40b7a156": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.55cd2e41568e6b18": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5002538c0009b9c9": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.5002538e00b3580e": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538e00b358ae": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e414f340901": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.55cd2e41524f3588": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5002538e00b3588d": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538c0009b921": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e414ec5a2dd": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5002538e00b35813": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.55cd2e41568e745e": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.5002538e00b3580a": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538c0008ca3a": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.55cd2e41568e6b19": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5002538e00b358c1": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538c40a4706d": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.55cd2e4152500046": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.55cd2e4152049252": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538c0009b9ce": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.5002538e00b35858": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.55cd2e4152045919": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.500a07512e8e65ac": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538e00b35814": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b3577e": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538c0009b9aa": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.55cd2e41513e2d69": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.5002538c0009b998": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.55cd2e41568e8dd6": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.58ce38e9113a4c4b": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5002538c0009b999": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.55cd2e414f388c73": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5002538c0009b9d8": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.5002538e00b358b3": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.55cd2e414f067acb": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5002538e00b35796": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5000c500c1d78ceb": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5000c500c182583f": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.5002538c0008cb23": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.5002538e00b35886": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538c0009b95b": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538e00b358bc": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538e001ea827": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.500a07512e8e6595": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5c8d6b70002c7ed0": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.55cd2e41568b345b": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.5002538e00b35810": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.55cd2e415204bc48": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.55cd2e41524dd1a5": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.5ace42e025265227": {
+                        "color": "#d2691e",
+                        "index": 2
+                      },
+                      "naa.58ce38e911581a95": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.55cd2e41524fd9bd": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5002538c0008cb4f": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.5002538c40b7a5cd": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5000c500c1821583": {
+                        "color": "#d2691e",
+                        "index": 2
+                      },
+                      "naa.500a07512e8e6508": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.55cd2e415267e136": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e41524fe87b": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.5002538c0008c9e2": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538e00b35771": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5002538e00b3589e": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.55cd2e41524fdf11": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e41568e8dfb": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.500a07512e8e6589": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538e00b35789": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.55cd2e41568e356d": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.58ce38e9113a4cb2": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.55cd2e41530f410f": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.5002538e2012f6a0": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.55cd2e415200a911": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.5002538e00b35781": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538e00b35791": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5000c500c183081f": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.5c8d6b70002c7ee2": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.500a07512e8ea569": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538e00b358a0": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538e00b358b1": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.5002538e00b358ab": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.55cd2e4150f71879": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.55cd2e4155d0abd5": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5002538c0009bc98": {
+                        "color": "#6cb86c",
+                        "index": 15
+                      },
+                      "naa.55cd2e415267e44d": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.5002538c0009bc93": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.55cd2e41524d5669": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.5002538c0007ce74": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.5002538e00b358a7": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e41568e6b05": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.55cd2e41568e8b3a": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5002538c0008cb21": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.55cd2e41530f604f": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5002538c40b7a5ca": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.5002538e001f2ea0": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538a75b1f9a0": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.55cd2e41568b348c": {
+                        "color": "#6cb86c",
+                        "index": 11
+                      },
+                      "naa.55cd2e41568e9816": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.55cd2e414f02897c": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.55cd2e41568b34b5": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.55cd2e414f0280f2": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.5002538c409d2981": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.5002538c0008cb39": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.55cd2e414f06870d": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.5002538e00b35787": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538a75b1f6f0": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.55cd2e41530f2b0a": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.5002538e00b3577b": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5c8d6b70002c7f09": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538a75b1f710": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538c0009e328": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.55cd2e414f028063": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5002538e00b35815": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b35786": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538e00b3578c": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.58ce38e91150dcea": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.58ce38e91150dd19": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5002538c000a751e": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.5002538e00b35a40": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.500a07512e8ea0ba": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.58ce38e91150dcf7": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.5002538c0009b9c4": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.55cd2e41524f7caf": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.5c8d6b70002c7fcd": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538c0009b98f": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538e00b35883": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b358c8": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b358a3": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538e00b358ac": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538e00b35893": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.55cd2e41568b34c7": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5002538e00b35783": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5ace42e025265226": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.55cd2e41568e8b33": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.55cd2e4155d08733": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.58ce38e91150dd16": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.500a07512e8e9589": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.55cd2e4152045cfc": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.55cd2e41530f2e8b": {
+                        "color": "#d2691e",
+                        "index": 20
+                      },
+                      "naa.5002538e00b35884": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.58ce38e91150dce4": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.55cd2e4152053305": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.5002538e00b358b4": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.55cd2e41568dc3d8": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.500a07512e8e98e6": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538a75b1f720": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.55cd2e41524fe8da": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.5002538c0009b8ee": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.55cd2e41524d9042": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.55cd2e41568b3495": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.5002538e00b3578a": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538e00b35899": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538e00b3588b": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5000c500c1822b87": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.5002538e00b358b0": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5000c500c1cf69e7": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538e00b3588f": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538e00b358b2": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538e001e99aa": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.5002538c0009b90b": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538e00b35788": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538c0009bb92": {
+                        "color": "#6cb86c",
+                        "index": 23
+                      },
+                      "naa.5002538c0009bc55": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.55cd2e41530f462f": {
+                        "color": "#d2691e",
+                        "index": 4
+                      },
+                      "naa.5000c500c1826843": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.55cd2e41568e8b37": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.5002538e00b358b7": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.58ce38e911559689": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.5002538e00b35794": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5c8d6b70002c7efc": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5002538c0009bbd1": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.5000c500c1d786a7": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538c0009b9b5": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.55cd2e414ec5c1c3": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.5002538e00b3579a": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.58ce38e9113a4c57": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.5c8d6b70002c803e": {
+                        "color": "#d2691e",
+                        "index": 40
+                      },
+                      "naa.55cd2e41530f6511": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5002538e11608b4a": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538e00b35889": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b358c2": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5002538e00b358a2": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.55cd2e41530f4499": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.5002538c4090906b": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.5002538c40a470bf": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.5000c500c1820637": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.55cd2e41530f3a9f": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.55cd2e41568e745d": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538e00b3580d": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5c8d6b70002c7ec5": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.500a07512e8e992a": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538fa3c14a8a": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.500a07512e8ea10d": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538fa3c14a8f": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.5002538e00b3589a": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.55cd2e41568e8e21": {
+                        "color": "#6cb86c",
+                        "index": 11
+                      },
+                      "naa.5002538e00b358b8": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.5002538e2012f6f0": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.55cd2e41568b34c9": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.55cd2e41568dc9c6": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.5002538e00b358bd": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5000c500c18281af": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.55cd2e415204a014": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.55cd2e41568e3586": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.55cd2e41568b349a": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.5002538e2012f6ba": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.500a07512e8ead57": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.55cd2e41568e99a0": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.55cd2e41568b34ba": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5c8d6b70002c7ecb": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.5002538c0008cb08": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5002538c0009e63a": {
+                        "color": "#d2691e",
+                        "index": 18
+                      },
+                      "naa.5002538e00b35885": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b35784": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538e000ba19a": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.55cd2e415200afa8": {
+                        "color": "#d2691e",
+                        "index": 44
+                      },
+                      "naa.5c8d6b70002c7fd0": {
+                        "color": "#d2691e",
+                        "index": 38
+                      },
+                      "naa.55cd2e41530f382d": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.5002538e00b358a9": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e41568e745a": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.5000c500c1cf312b": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538c409d2983": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.5002538c0009b955": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538e00b35891": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.55cd2e41568b348f": {
+                        "color": "#6cb86c",
+                        "index": 9
+                      },
+                      "naa.5c8d6b70002c7efd": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538e00b3578d": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538c0009e640": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.5002538c0008cb24": {
+                        "color": "#d2691e",
+                        "index": 24
+                      },
+                      "naa.58ce38e9113a4c8e": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.5002538e00b35a50": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.5002538e00b358a5": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5000c500c182819b": {
+                        "color": "#d2691e",
+                        "index": 2
+                      },
+                      "naa.5002538e00b35887": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.55cd2e41524fdfc5": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.5002538c0008c9de": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.5002538e00b358ba": {
+                        "color": "#6cb86c",
+                        "index": 27
+                      },
+                      "naa.5002538e00b3589f": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.5002538c0009b8ff": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.5c8d6b70002c7fa6": {
+                        "color": "#d2691e",
+                        "index": 52
+                      },
+                      "naa.500a07512e8e658a": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.58ce38e9113a4c66": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.55cd2e41530f3f90": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.5002538c0008ca70": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538e00b358c4": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.55cd2e414fde44c6": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.5002538e00b35785": {
+                        "color": "#d2691e",
+                        "index": 36
+                      },
+                      "naa.55cd2e414f0280fb": {
+                        "color": "#6cb86c",
+                        "index": 41
+                      },
+                      "naa.55cd2e41530f2484": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.5000c500c182ad1f": {
+                        "color": "#6cb86c",
+                        "index": 1
+                      },
+                      "naa.55cd2e41524feeb3": {
+                        "color": "#d2691e",
+                        "index": 16
+                      },
+                      "naa.55cd2e41530f64e0": {
+                        "color": "#d2691e",
+                        "index": 6
+                      },
+                      "naa.5002538c0009b8c5": {
+                        "color": "#6cb86c",
+                        "index": 17
+                      },
+                      "naa.58ce38e9113a4cb8": {
+                        "color": "#6cb86c",
+                        "index": 43
+                      },
+                      "naa.500a07512e8e65cc": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.55cd2e41568e8b35": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5002538c0009b9ae": {
+                        "color": "#6cb86c",
+                        "index": 37
+                      },
+                      "naa.5002538e00b358bf": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e414f0289bf": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5002538e00b35778": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538c40b5fa40": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538c0009b8f2": {
+                        "color": "#d2691e",
+                        "index": 14
+                      },
+                      "naa.5002538e00b3588e": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538c0008ca1b": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.55cd2e415204a012": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.55cd2e415267e1a1": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.5002538c0009b8c2": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.55cd2e41568e356b": {
+                        "color": "#d2691e",
+                        "index": 8
+                      },
+                      "naa.5002538e00b35768": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5002538e00b358ad": {
+                        "color": "#d2691e",
+                        "index": 34
+                      },
+                      "naa.55cd2e41530f24bd": {
+                        "color": "#6cb86c",
+                        "index": 5
+                      },
+                      "naa.55cd2e41524f44b7": {
+                        "color": "#6cb86c",
+                        "index": 21
+                      },
+                      "naa.5002538fa3c14a89": {
+                        "color": "#6cb86c",
+                        "index": 51
+                      },
+                      "naa.5002538e00b35790": {
+                        "color": "#d2691e",
+                        "index": 26
+                      },
+                      "naa.5002538e00b3585c": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538e00b35780": {
+                        "color": "#d2691e",
+                        "index": 30
+                      },
+                      "naa.5002538e00b3588c": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538c00097925": {
+                        "color": "#6cb86c",
+                        "index": 45
+                      },
+                      "naa.5002538c00097642": {
+                        "color": "#6cb86c",
+                        "index": 47
+                      },
+                      "naa.5002538c0008cb20": {
+                        "color": "#6cb86c",
+                        "index": 13
+                      },
+                      "naa.55cd2e41568e745b": {
+                        "color": "#6cb86c",
+                        "index": 7
+                      },
+                      "naa.5002538e00b358c7": {
+                        "color": "#6cb86c",
+                        "index": 31
+                      },
+                      "naa.5002538e00b3576e": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.55cd2e41568e8e24": {
+                        "color": "#d2691e",
+                        "index": 10
+                      },
+                      "naa.500a07512e8e6506": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5002538c00097672": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.5002538e00b35882": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538e00b3589b": {
+                        "color": "#6cb86c",
+                        "index": 29
+                      },
+                      "naa.5002538c0009b8f9": {
+                        "color": "#6cb86c",
+                        "index": 19
+                      },
+                      "naa.5002538c0009b936": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.58ce38e9113a4c63": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.5002538c0009b9df": {
+                        "color": "#d2691e",
+                        "index": 50
+                      },
+                      "naa.5002538e00b35894": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.500a07512e8e9893": {
+                        "color": "#6cb86c",
+                        "index": 25
+                      },
+                      "naa.55cd2e414fd815e4": {
+                        "color": "#d2691e",
+                        "index": 22
+                      },
+                      "naa.5002538e000f8d6f": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.5002538a76231f80": {
+                        "color": "#6cb86c",
+                        "index": 39
+                      },
+                      "naa.5002538e00b35896": {
+                        "color": "#d2691e",
+                        "index": 32
+                      },
+                      "naa.5000c500c1d7a01b": {
+                        "color": "#d2691e",
+                        "index": 0
+                      },
+                      "naa.5002538e2012f6cb": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.5002538e000a34cc": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.5002538e00b35775": {
+                        "color": "#d2691e",
+                        "index": 28
+                      },
+                      "naa.5002538c0009b9a2": {
+                        "color": "#d2691e",
+                        "index": 48
+                      },
+                      "naa.5000c500c1d780d3": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      },
+                      "naa.5002538e00b358af": {
+                        "color": "#6cb86c",
+                        "index": 35
+                      },
+                      "naa.5002538c000a77c8": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.5002538e0962bbf3": {
+                        "color": "#6cb86c",
+                        "index": 49
+                      },
+                      "naa.500a07512e8e64cc": {
+                        "color": "#6cb86c",
+                        "index": 33
+                      },
+                      "naa.5002538c00097566": {
+                        "color": "#d2691e",
+                        "index": 12
+                      },
+                      "naa.55cd2e4152053326": {
+                        "color": "#d2691e",
+                        "index": 42
+                      },
+                      "naa.5002538e2012f6b2": {
+                        "color": "#d2691e",
+                        "index": 46
+                      },
+                      "naa.5000c500c1d785d3": {
+                        "color": "#6cb86c",
+                        "index": 3
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 225
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Device"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Role"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 204
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Model"
+            }
+          },
+          {
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ],
+            "matcher": {
+              "id": "byName",
+              "options": "Rev"
+            }
+          }
+        ]
+      },
+      "title": "vSAN SSD Status — per disk",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "device",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 2": true,
+              "Time 1": true,
+              "host 5": true,
+              "__name__": true,
+              "cluster": true,
+              "host 6": true,
+              "Value #Info": true,
+              "job": true,
+              "instance": true,
+              "Time": true,
+              "host 2": true,
+              "ssd_name": true,
+              "vcenter": true,
+              "host 4": true,
+              "host 3": true
+            },
+            "indexByName": {
+              "rev": 5,
+              "cluster": 11,
+              "Value #Reserved": 8,
+              "Value #Cap": 6,
+              "vcenter": 12,
+              "Value #Used": 7,
+              "host 1": 0,
+              "device": 1,
+              "Value #Cong": 9,
+              "model": 4,
+              "role": 2,
+              "type": 3,
+              "Value #Wear": 10
+            },
+            "renameByName": {
+              "rev": "Rev",
+              "cluster": "Cluster",
+              "Value #Reserved": "Reserved (GB)",
+              "Value #Cap": "Capacity (GB)",
+              "vcenter": "vCenter",
+              "Value #Used": "Used (GB)",
+              "host 1": "Host",
+              "device": "Device",
+              "Value #Cong": "Congestion",
+              "model": "Model",
+              "role": "Role",
+              "type": "Type",
+              "Value #Wear": "Wear %"
+            }
+          }
+        }
+      ],
+      "options": {
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "Host",
+            "desc": false
+          }
+        ],
+        "showHeader": true
+      },
+      "type": "table",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "Info",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "legendFormat": "__auto",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "Wear",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_wear_percent and on(host,device) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "Cong",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_congestion_value and on(host,device) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "Cap",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_capacity_gb and on(host,device) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "Used",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_used_gb and on(host,device) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "instant": true,
+          "format": "table"
+        },
+        {
+          "refId": "Reserved",
+          "range": false,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_reserved_gb and on(host,device) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "instant": true,
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "gridPos": {
+        "w": 24,
+        "h": 12,
+        "y": 18,
+        "x": 0
+      },
+      "id": 2,
+      "datasource": {
+        "uid": "dfjmvnl89j9j4d",
+        "type": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "Wear %",
+            "fillOpacity": 0,
+            "pointSize": 5,
+            "barAlignment": 0,
+            "hideFrom": {
+              "tooltip": false,
+              "legend": false,
+              "viz": false
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "spanNulls": true,
+            "showPoints": "auto",
+            "gradientMode": "none",
+            "lineWidth": 1,
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "lineInterpolation": "linear",
+            "axisBorderShow": false,
+            "barWidthFactor": 0.6,
+            "insertNulls": false,
+            "drawStyle": "line",
+            "axisPlacement": "auto",
+            "axisCenteredZero": false,
+            "showValues": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "axisColorMode": "text"
+          },
+          "max": 100,
+          "unit": "percent",
+          "min": 0,
+          "thresholds": {
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ],
+            "mode": "absolute"
+          }
+        }
+      },
+      "title": "Wear % history (per disk)",
+      "options": {
+        "tooltip": {
+          "hideZeros": false,
+          "sort": "none",
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "table",
+          "showLegend": true,
+          "placement": "right",
+          "calcs": [
+            "last",
+            "min",
+            "max"
+          ]
+        },
+        "annotations": {
+          "multiLane": false,
+          "clustering": -1
+        }
+      },
+      "type": "timeseries",
+      "pluginVersion": "13.0.1",
+      "targets": [
+        {
+          "refId": "A",
+          "range": true,
+          "datasource": {
+            "uid": "dfjmvnl89j9j4d",
+            "type": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "vsan_ssd_wear_percent * on(host,device) group_left(ssd_name) vsan_ssd_info{cluster=~\"$cluster\", host=~\"$host\"}",
+          "legendFormat": "{{ssd_name}}",
+          "instant": false
+        }
+      ]
+    }
+  ],
+  "title": "vSAN SSD Status",
+  "description": "Per-disk vSAN SSD wear and health across SJC1 (DCS + Foreman). Mirrors the HTML audit table: Host | Device | Role | Type | Model | Rev | Wear | Congestion | Space(Cap/Used/Reserved). Wear column is color-coded by 70/50 thresholds (replaces the emoji 等級 column).",
+  "uid": "vsan-ssd-status",
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "version": 22,
+  "templating": {
+    "list": [
+      {
+        "regex": "",
+        "definition": "label_values(vsan_ssd_info, cluster)",
+        "type": "query",
+        "datasource": {
+          "uid": "dfjmvnl89j9j4d",
+          "type": "prometheus"
+        },
+        "multi": false,
+        "includeAll": true,
+        "options": [],
+        "hide": 0,
+        "allowCustomValue": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "allValue": ".*",
+        "label": "Cluster",
+        "name": "cluster",
+        "regexApplyTo": "value",
+        "refresh": 1,
+        "skipUrlSync": false,
+        "query": {
+          "refId": "cluster",
+          "query": "label_values(vsan_ssd_info, cluster)"
+        },
+        "sort": 1
+      },
+      {
+        "regex": "/host=\"([^\"]+)\"/",
+        "definition": "query_result(vsan_ssd_info{cluster=~\"$cluster\"})",
+        "type": "query",
+        "datasource": {
+          "uid": "dfjmvnl89j9j4d",
+          "type": "prometheus"
+        },
+        "multi": true,
+        "includeAll": true,
+        "options": [],
+        "hide": 0,
+        "allowCustomValue": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "allValue": ".*",
+        "label": "ESXi",
+        "name": "host",
+        "regexApplyTo": "value",
+        "refresh": 2,
+        "skipUrlSync": false,
+        "query": {
+          "qryType": 3,
+          "refId": "PrometheusVariableQueryEditor-VariableQuery",
+          "query": "query_result(vsan_ssd_info{cluster=~\"$cluster\"})"
+        },
+        "sort": 1
+      }
+    ]
+  },
+  "editable": true,
+  "liveNow": false,
+  "schemaVersion": 42,
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "enable": true,
+        "datasource": {
+          "uid": "-- Grafana --",
+          "type": "grafana"
+        },
+        "name": "Annotations & Alerts",
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "hide": true,
+        "type": "dashboard"
+      }
+    ]
+  },
+  "graphTooltip": 0,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "",
+  "tags": [
+    "vsan",
+    "ssd",
+    "storage"
+  ],
+  "fiscalYearStartMonth": 0,
+  "preload": false,
+  "timezone": "browser"
+}

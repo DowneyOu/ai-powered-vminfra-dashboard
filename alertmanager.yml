@@ -1,0 +1,21 @@
+global:
+  smtp_smarthost: 'smtp.example.com:25'
+  smtp_from: 'alertmanager@example.com'
+route:
+  group_by: ['ExporterDown']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 1d
+  receiver: 'alert.mail'
+receivers:
+- name: 'alert.mail'
+  email_configs:
+  - to: 'alerts@example.com'
+    require_tls: false
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'dev', 'instance']
+

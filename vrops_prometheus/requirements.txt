@@ -1,0 +1,3 @@
+prometheus-client==0.8.0
+requests==2.33.0
+
